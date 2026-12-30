@@ -10,52 +10,47 @@ import java.util.Set;
  * the class (add "extends", change "implements"), and you may delete any method below that
  * the class inherits from another class after your changes.
  */
-public class Fighter implements Spaceship {
+public class Fighter extends MyAbstractSpaceship {
+	private List<Weapon> weapons;
+	static final int DEFAULT_COST = 2500;
 
 	// You may change the type of the parameter crewMembers to Set<? extends CrewMember>
-	public Fighter(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, List<Weapon> weapons) {
-		// TODO (Question 2): implement
-	}
-
-	@Override
-	public String getName() {
-		// TODO (Question 2): implement
-		return null;
-	}
-
-	@Override
-	public int getCommissionYear() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public float getMaximalSpeed() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public int getFirePower() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public Set<? extends CrewMember> getCrewMembers() {
-		// TODO (Question 2): implement
-		return null;
+	public Fighter(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers, List<Weapon> weapons) {
+		super(name, commissionYear, maximalSpeed, crewMembers, 
+			(MyAbstractSpaceship.BASIC_FIREPOWER + weapons.stream().mapToInt(Weapon::getFirePower).sum()));
+		this.weapons = weapons;
 	}
 
 	@Override
 	public int getAnnualMaintenanceCost() {
-		// TODO (Question 2): implement
-		return 0;
+		return DEFAULT_COST + 
+		this.getWeaponsCost() + 
+		(int) (super.getMaximalSpeed() * 1000);
 	}
 
 	// The weapons that are installed on the ship
 	public List<Weapon> getWeapon() {
-		// TODO (Question 2): implement
-		return null;
+		return weapons;
+	}
+
+	// Returns how much the weapons cost
+	public int getWeaponsCost()
+	{
+		return weapons.stream().mapToInt(Weapon::getAnnualMaintenanceCost).sum();
+	}
+
+	@Override
+	public String toString()
+	{
+		return toString(this.getClass().getSimpleName(), this.getAnnualMaintenanceCost());
+	}
+
+	// for the subclasses
+	public String toString(String shipType, int AnnualMaintenanceCost)
+	{
+		return shipType +
+		"\n\t" + super.toString() +
+		"\nAnnualMaintenanceCost=" + AnnualMaintenanceCost +
+		"\nWeaponArray=" + weapons.toString();
 	}
 }

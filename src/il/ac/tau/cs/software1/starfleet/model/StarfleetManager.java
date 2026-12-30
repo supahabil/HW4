@@ -2,9 +2,14 @@ package il.ac.tau.cs.software1.starfleet.model;
 
 
 import java.util.Collection;
+import java.util.Comparator;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Stream;
 
 
 public class StarfleetManager {
@@ -15,16 +20,20 @@ public class StarfleetManager {
 	 * name
 	 */
 	public static List<String> getShipDescriptionsSortedByFirePowerAndCommissionYear (Collection<Spaceship> fleet) {
-		// TODO (Question 4): implement
-		return null;
+		Comparator<Spaceship> order = Comparator.comparingInt(Spaceship::getFirePower)
+			.thenComparing(Spaceship::getCommissionYear)
+			.thenComparing(Spaceship::getName);
+		
+		return fleet.stream().sorted(order).map(Spaceship::toString).collect(Collectors.toList());
 	}
 
 	/**
 	 * Returns a map containing ship type names as keys (the class name) and the number of instances created for each type as values
 	 */
 	public static Map<String, Integer> getInstanceNumberPerClass(Collection<Spaceship> fleet) {
-		// TODO (Question 5): implement
-		return null;
+		return fleet.stream()
+			.collect(Collectors.groupingBy(s -> s.getClass().getSimpleName(), 
+			Collectors.summingInt(s -> 1)));
 
 	}
 
@@ -33,9 +42,7 @@ public class StarfleetManager {
 	 * Returns the total annual maintenance cost of the fleet (which is the sum of maintenance costs of all the fleet's ships)
 	 */
 	public static int getTotalMaintenanceCost (Collection<Spaceship> fleet) {
-		// TODO (Question 6): implement
-		return 0;
-
+		return fleet.stream().mapToInt(Spaceship::getAnnualMaintenanceCost).sum();
 	}
 
 
@@ -43,8 +50,12 @@ public class StarfleetManager {
 	 * Returns a set containing the names of all the fleet's weapons installed on any ship
 	 */
 	public static Set<String> getFleetWeaponNames(Collection<Spaceship> fleet) {
-		// TODO (Question 7): implement
-		return null;
+    	return fleet.stream()
+            .filter(u -> u instanceof Fighter)
+            .map(u -> (Fighter) u)
+            .flatMap(u -> u.getWeapon().stream())
+            .map(Weapon::getName)
+            .collect(Collectors.toSet());
 
 	}
 
@@ -84,9 +95,15 @@ public class StarfleetManager {
 	 * Ships that have no officers are ignored.
 	 */
 	public static Map<Officer, Spaceship> getHighestRankingOfficerPerShip(Collection<Spaceship> fleet) {
-		// TODO (Question 8): implement
-		return null;
-
+		return fleet.stream()
+			.flatMap(ship -> ship.getCrewMembers().stream()
+				.filter(u -> u instanceof Officer)
+				.map(u -> (Officer) u)
+				.max(Comparator.comparing(Officer::getRank))
+				.map(m -> Map.entry(m, ship))
+				.stream())
+			.collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+			
 	}
 
 	/*
@@ -96,8 +113,14 @@ public class StarfleetManager {
 	 * number of occurrences are sorted ascendingly by rank. Ranks that no officer has are not included.
 	 */
 	public static List<Map.Entry<OfficerRank, Integer>> getOfficerRanksSortedByPopularity(Collection<Spaceship> fleet) {
-		// TODO (Question 9): implement
-		return null;
+		Map<OfficerRank, Integer> counts = fleet.stream()
+			.flatMap(ship -> ship.getCrewMembers().stream())
+			.filter(m -> m instanceof Officer)
+			.map(m -> (Officer) m)
+			.collect(Collectors.groupingBy(Officer::getRank, Collectors.summingInt(m -> 1)));
+		return counts.entrySet().stream()
+			.sorted(Comparator.comparingInt(Map.Entry<OfficerRank, Integer>::getValue)
+			.thenComparing(Map.Entry::getKey))
+			.collect(Collectors.toList());
 	}
-
 }
