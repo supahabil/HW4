@@ -1,6 +1,5 @@
 package il.ac.tau.cs.software1.starfleet.model;
 
-import java.util.List;
 import java.util.Set;
 
 public abstract class MyAbstractSpaceship implements Spaceship{
@@ -64,10 +63,10 @@ public abstract class MyAbstractSpaceship implements Spaceship{
     public String toString()
     {
         return "Name=" + getName() + 
-        "\nCommissionYear=" + getCommissionYear() + 
-        "\nMaximalSpeed=" + getMaximalSpeed() +
-        "\nFirePower=" + getFirePower() +
-        "\nCrewMembers=" + getCrewMembers().size();
+        "\n\tCommissionYear=" + getCommissionYear() +
+        "\n\tMaximalSpeed=" + getMaximalSpeed() +
+        "\n\tFirePower=" + getFirePower() +
+        "\n\tCrewMembers=" + getCrewMembers().size();
     }
     
 }

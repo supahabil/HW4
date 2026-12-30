@@ -56,7 +56,7 @@ class AverageAgeOfOfficersTest {
        List<Spaceship> fleet = new ArrayList<>();
        fleet.add(shipWithCrew("milenium falcon",
             new Officer("A", 21, 9, OfficerRank.Commander),
-            new Officer("B", 20, 5, null)));
+            new Officer("B", 20, 5, OfficerRank.Lieutenant)));
         // (21 + 20) / 2 = 20.5
         assertEquals(20.5f, StarfleetManager.getAverageAgeOfFleetOfficers(fleet));
     }

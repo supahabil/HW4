@@ -21,7 +21,7 @@ public class Bomber extends Fighter {
 
 	@Override
 	public int getAnnualMaintenanceCost() {
-		return DEFAULT_COST + super.getWeaponsCost() * ((10 - numberOfTechnicians) / 10);
+		return DEFAULT_COST + super.getWeaponsCost() * (10 - numberOfTechnicians) / 10;
 	}
 
 	// The number of technicians on the ship (between 0 and 5)
@@ -33,6 +33,6 @@ public class Bomber extends Fighter {
 	public String toString()
 	{
 		return super.toString(this.getClass().getSimpleName(), getAnnualMaintenanceCost()) + 
-		"\nNumberOfTechnicians=" + numberOfTechnicians;
+		"\n\tNumberOfTechnicians=" + numberOfTechnicians;
 	}
 }

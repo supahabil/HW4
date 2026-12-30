@@ -37,10 +37,10 @@ public class TransportShip extends MyAbstractSpaceship {
 
 	@Override
 	public String toString() {
-		return this.getClass().getName() +
+		return this.getClass().getSimpleName() +
 		"\n\t" + super.toString() +
-		"\nAnnualMaintenanceCost=" + getAnnualMaintenanceCost() + 
-		"\nCargoCapacity=" + getCargoCapacity() +
-		"\nPassengerCapacity=" + getPassengerCapacity();
+		"\n\tAnnualMaintenanceCost=" + getAnnualMaintenanceCost() +
+		"\n\tCargoCapacity=" + getCargoCapacity() +
+		"\n\tPassengerCapacity=" + getPassengerCapacity();
 	}
 }

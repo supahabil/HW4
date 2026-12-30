@@ -50,7 +50,7 @@ public class Fighter extends MyAbstractSpaceship {
 	{
 		return shipType +
 		"\n\t" + super.toString() +
-		"\nAnnualMaintenanceCost=" + AnnualMaintenanceCost +
-		"\nWeaponArray=" + weapons.toString();
+		"\n\tAnnualMaintenanceCost=" + AnnualMaintenanceCost +
+		"\n\tWeaponArray=" + weapons.toString();
 	}
 }

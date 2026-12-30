@@ -3,14 +3,10 @@ package il.ac.tau.cs.software1.starfleet.model;
 
 import java.util.Collection;
 import java.util.Comparator;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
-import java.util.stream.Stream;
-
 
 public class StarfleetManager {
 
@@ -20,8 +16,8 @@ public class StarfleetManager {
 	 * name
 	 */
 	public static List<String> getShipDescriptionsSortedByFirePowerAndCommissionYear (Collection<Spaceship> fleet) {
-		Comparator<Spaceship> order = Comparator.comparingInt(Spaceship::getFirePower)
-			.thenComparing(Spaceship::getCommissionYear)
+		Comparator<Spaceship> order = Comparator.comparingInt(Spaceship::getFirePower).reversed()
+			.thenComparing(Comparator.comparingInt(Spaceship::getCommissionYear).reversed())
 			.thenComparing(Spaceship::getName);
 		
 		return fleet.stream().sorted(order).map(Spaceship::toString).collect(Collectors.toList());
@@ -87,7 +83,7 @@ public class StarfleetManager {
 				}
 			}
 		}
-		return sumOfAges / numberOfOfficers;
+		return (float) sumOfAges / numberOfOfficers;
 	}
 
 	/*
