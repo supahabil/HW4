@@ -5,7 +5,7 @@ import java.util.Random;
 public class C2 {
 
     public static void main(String[] args) {
-        String input = args[0];
+        String input = "hi";
         int num = new Random().nextInt(10);
         B2 b = new B2();
         A2 a = b.getA(num);
